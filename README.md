@@ -37,6 +37,7 @@
 - 支持百度翻译
 - 支持 deeplx 翻译 （批量翻译容易存在被限流的情况）
 - 支持 ollama 翻译
+- 支持 Camb AI （转录 + 翻译）
 - 自定义字幕文件名，方便兼容不同的播放器挂载字幕识别
 - 自定义翻译后的字幕文件内容，纯翻译结果，原字幕+翻译结果
 - 项目集成 `whisper.cpp`， 它对 apple silicon 进行了优化，有较快的生成速度
@@ -237,6 +238,34 @@ export const contentTemplateRule = contentTemplateRuleMap.onlyTranslate;
 ```
 
 5️⃣ 配置好该文件之后，执行 `yarn start` 或者 `npm start`, 首次执行会下载 `whisper.cpp` 和配置的对应的模型文件，会比较慢一些。下次执行将会跳过该流程
+
+## Camb AI (transcription + translation)
+
+This project integrates [Camb AI](https://docs.camb.ai) via the official `@camb-ai/sdk` package. Camb AI can be used as a transcription provider (replacing the local `whisper.cpp` run) and/or as a translation provider.
+
+1. Install the SDK:
+
+   ```bash
+   npm install @camb-ai/sdk
+   ```
+
+2. Add your key to `.env.local` (or copy `.env.example`):
+
+   ```
+   CAMB_API_KEY=your_key_here
+   ```
+
+3. Select Camb AI in `config.js`:
+
+   ```js
+   // transcription (optional — defaults to local whisper.cpp)
+   export const transcriptionServiceProvider = supportedTranscriptionService.camb;
+
+   // translation
+   export const translateServiceProvider = supportedService.camb;
+   ```
+
+The provider implementation lives at `providers/camb.js` and exposes `transcribe(audioPath, opts)` and `translate(text, targetLang, opts)`. The translation path is also wired through `service/camb.js` to match the dynamic-import pattern used by the other providers.
 
 如果在使用过程中遇到啥问题，可以提 Issue 或者通过 Discussions 进行讨论
 

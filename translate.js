@@ -38,6 +38,10 @@ export default async function translate(folder, fileName, absolutePath) {
             const ollama = await import('./service/ollama.js');
             text = await ollama.default(source, translateConfig.sourceLanguage, translateConfig.targetLanguage);
             break;
+          case supportedService.camb:
+            const camb = await import('./service/camb.js');
+            text = await camb.default(source, translateConfig.sourceLanguage, translateConfig.targetLanguage);
+            break;
           default:
             text = 'no supported service';
         }

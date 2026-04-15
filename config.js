@@ -30,10 +30,22 @@ export const supportedService = {
   volc: Symbol.for('volc'),
   deeplx: Symbol.for('deeplx'),
   ollama: Symbol.for('ollama'),
+  camb: Symbol.for('camb'),
 };
 
 // 当前使用的翻译服务商，如果不配置，则不执行翻译流程
 export const translateServiceProvider = supportedService.ollama;
+
+// 支持的转录（语音转文字）服务商
+// whisper: 使用本地 whisper.cpp（默认）
+// camb:    使用 Camb AI 云端转录
+export const supportedTranscriptionService = {
+  whisper: Symbol.for('whisper'),
+  camb: Symbol.for('camb'),
+};
+
+// 当前使用的转录服务商
+export const transcriptionServiceProvider = supportedTranscriptionService.whisper;
 
 // 翻译结果字幕文件内容配置
 export const contentTemplateRuleMap = {

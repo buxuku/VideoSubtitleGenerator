@@ -66,6 +66,8 @@ large-v3
 
 ## 🔦使用
 
+> 如需先用单个视频预览原语言与翻译后的 `.srt` 字幕（转录无需配置 API Key 或本地 `whisper.cpp`），可直接[在线运行 VideoSubtitleGenerator CLI](https://socialistic.ai/zh/skill/videosubtitlegenerator-ffbf33?utm_source=github&utm_medium=readme&utm_campaign=20261209-audio-transcription&utm_content=hyperlink)；本地整目录批量处理按下方步骤运行，桌面端请使用上方的 [SmartSub](https://github.com/buxuku/SmartSub)。
+
 1️⃣ 克隆本项目在本地
 
 ```shell

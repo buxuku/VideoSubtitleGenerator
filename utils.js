@@ -77,13 +77,25 @@ export const isDarwin = () => os.platform() === 'darwin';
 
 export const isWin32 = () => os.platform() === 'win32';
 
+const WHISPER_MAIN_CANDIDATES = [
+  path.join('./', 'whisper.cpp/build/bin/whisper-cli'),
+  path.join('./', 'whisper.cpp/build/bin/main'),
+  path.join('./', 'whisper.cpp/main'),
+];
+
+export const getWhisperMainPath = () => {
+  if (isWin32()) {
+    return path.join('./', 'whisper-bin-x64/main.exe');
+  }
+  return WHISPER_MAIN_CANDIDATES.find((candidate) => fs.existsSync(candidate)) || WHISPER_MAIN_CANDIDATES[0];
+};
 
 // 安装 whisper.cpp 及模型
 export const installWhisper = async () => {
   const repoUrl = 'https://github.com/ggerganov/whisper.cpp';
   const localPath = path.join('./', 'whisper.cpp');
   const modelPath = path.join('./', `whisper.cpp/models/ggml-${whisperModel}.bin`);
-  const mainPath = path.join('./', 'whisper.cpp/main');
+  const hasMain = WHISPER_MAIN_CANDIDATES.some((candidate) => fs.existsSync(candidate));
 
   if (!fs.existsSync(localPath)) {
     console.log('开始克隆 whisper.cpp 仓库');
@@ -102,7 +114,7 @@ export const installWhisper = async () => {
       throw Error('platform does not support! ')
     }
   }
-  if (isDarwin() && !fs.existsSync(mainPath)) {
+  if (isDarwin() && !hasMain) {
     // 编译 whisper.cpp
     console.log('正在编译 whisper.cpp');
     await runCommand('make', ['-C', './whisper.cpp']);
